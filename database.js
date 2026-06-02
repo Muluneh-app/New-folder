@@ -1,6 +1,6 @@
 
 
-const sheet_ID="15-8rdTCXK0YJznKc3TF_vqCHOS9tBRzdKdRUbYLHzLs";
+const sheet_ID="your sheet_id";
 function getSheet() {
   return SpreadsheetApp.openById(sheet_ID).getSheetByName("data");
  
