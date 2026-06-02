@@ -1,0 +1,98 @@
+<div style="max-width:400px;margin:auto;padding:20px;border:1px solid #ccc">
+
+  <h2>Login</h2>
+
+  <form onsubmit="login(event)">
+
+    <input id="username" placeholder="Username"><br><br>
+
+    <input id="password" type="password" placeholder="Password"><br><br>
+
+    <button type="submit">Login</button>
+
+  </form>
+
+</div>
+<script>
+
+// SHOW DASHBOARD
+function showDashboard() {
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("dashboardPage").style.display = "block";
+}
+
+// SHOW LOGIN
+function showLogin() {
+  document.getElementById("dashboardPage").style.display = "none";
+  document.getElementById("loginPage").style.display = "block";
+}
+
+// LOGIN
+function login(event) {
+
+  event.preventDefault();
+
+  const username =
+    document.getElementById("username").value.trim();
+
+  const password =
+    document.getElementById("password").value.trim();
+
+  google.script.run
+    .withSuccessHandler(function(res) {
+
+      if (res.success) {
+
+        showDashboard();
+
+      } else {
+
+        alert("Invalid Username or Password");
+
+      }
+
+    })
+    .withFailureHandler(function(err) {
+
+      console.log(err);
+      alert("Login Error");
+
+    })
+    .checkLogin(username, password);
+}
+
+// LOGOUT
+function logout() {
+
+  google.script.run
+    .withSuccessHandler(function() {
+
+      showLogin();
+
+    })
+    .logoutUser();
+}
+
+// AUTO LOGIN CHECK
+window.onload = function() {
+
+  google.script.run
+    .withSuccessHandler(function(user) {
+
+      if (user) {
+        showDashboard();
+      } else {
+        showLogin();
+      }
+
+    })
+    .withFailureHandler(function(err) {
+
+      console.log(err);
+      showLogin();
+
+    })
+    .getCurrentUser();
+};
+
+</script>

@@ -1,0 +1,26 @@
+<script>
+
+/* =====================================================
+       SEARCH
+    ===================================================== */
+
+    function searchTable() {
+
+      const value =
+        document.getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+      const filtered =
+        tableData.filter(row =>
+
+          row.join(" ")
+          .toLowerCase()
+          .includes(value)
+
+        );
+
+      renderRows(filtered);
+
+    }
+</script>

@@ -1,0 +1,52 @@
+<script>
+/* =====================================================
+       PAGINATION
+    ===================================================== */
+  
+    function updatePagination() {
+
+      const totalPages =
+        Math.ceil(
+          tableData.length / rowsPerPage
+        ) || 1;
+
+      document.getElementById("pageInfo").innerText =
+        `Page ${currentPage} of ${totalPages}`;
+
+      document.getElementById("prevBtn").disabled =
+        currentPage === 1;
+
+      document.getElementById("nextBtn").disabled =
+        currentPage === totalPages;
+
+    }
+
+    function nextPage() {
+
+      const totalPages =
+        Math.ceil(
+          tableData.length / rowsPerPage
+        );
+
+      if (currentPage < totalPages) {
+
+        currentPage++;
+
+        displayTable();
+
+      }
+
+    }
+
+    function prevPage() {
+
+      if (currentPage > 1) {
+
+        currentPage--;
+
+        displayTable();
+
+      }
+
+    }
+</script>

@@ -1,0 +1,329 @@
+<script>
+
+/* =====================================================
+   GLOBAL VARIABLES
+===================================================== */
+
+let editRowId = "";
+
+let currentPage = 1;
+
+const rowsPerPage = 5;
+
+let tableData = [];
+let uploadedFile = null;
+
+/* =====================================================
+   FORM CONFIG
+===================================================== */
+
+const formFields = [
+
+  {
+    label: "Product Name",
+    type: "text",
+    id: "name",
+    placeholder: "Enter product name"
+  },
+
+  {
+    label: "Quantity",
+    type: "number",
+    id: "quantity",
+    placeholder: "Enter quantity"
+  },
+
+  {
+    label: "Price",
+    type: "number",
+    id: "price",
+    placeholder: "Enter price"
+  },
+
+  {
+    label: "Product Image",
+    type: "file",
+    id: "image"
+  }
+
+];
+/* =====================================================
+   CREATE FIELD
+===================================================== */
+/* =====================================================
+   CREATE FIELD
+===================================================== */
+
+function createField(field) {
+
+  return `
+
+    <div>
+
+      <!-- LABEL -->
+      <label
+        class="
+          block
+          text-sm
+          font-semibold
+          text-slate-700
+          mb-2
+        "
+      >
+        ${field.label}
+      </label>
+
+      <!-- INPUT -->
+
+      ${
+
+        field.type === "file"
+
+        ?
+
+        `
+
+        <input
+          type="file"
+          id="${field.id}"
+          accept="image/*"
+
+          class="
+            w-full
+            p-3
+            rounded-xl
+            border
+            border-slate-300
+            bg-white
+            outline-none
+            focus:ring-4
+            focus:ring-blue-200
+            focus:border-blue-500
+            transition
+          "
+        >
+
+        `
+
+        :
+
+        `
+
+        <input
+          type="${field.type}"
+          id="${field.id}"
+          placeholder="${field.placeholder}"
+
+          oninput="
+            FormValidator.validateField('${field.id}')
+          "
+
+          class="
+            w-full
+            p-3
+            rounded-xl
+            border
+            border-slate-300
+            bg-white
+            outline-none
+            focus:ring-4
+            focus:ring-blue-200
+            focus:border-blue-500
+            transition
+          "
+        >
+
+        `
+
+      }
+
+      <!-- ERROR MESSAGE -->
+      <p
+        id="${field.id}-error"
+        class="
+          text-red-600
+          text-sm
+          mt-1
+        "
+      ></p>
+
+    </div>
+
+  `;
+
+}
+/* =====================================================
+   RENDER FORM
+===================================================== */
+
+function renderForm() {
+
+  const form =
+    document.getElementById("form");
+
+  form.innerHTML =
+
+    formFields.map(field =>
+      createField(field)
+    ).join("")
+
+    +
+
+    `
+
+    <button
+      type="submit"
+      class="
+        w-full
+        bg-blue-600
+        hover:bg-blue-700
+        text-white
+        font-semibold
+        py-3
+        rounded-xl
+        shadow-lg
+        transition
+      "
+    >
+      Save Product
+    </button>
+
+    <p
+      id="msg"
+      class="
+        text-center
+        text-sm
+        font-medium
+      "
+    ></p>
+
+  `;
+
+}
+
+async function submitData(event) {
+
+  event.preventDefault();
+
+  if (!FormValidator.validateForm()) {
+
+    document.getElementById("msg").innerText =
+      "Please fix validation errors";
+
+    return;
+
+  }
+
+  const file =
+    document.getElementById("image").files[0];
+
+  let imageData = null;
+
+  if (file) {
+
+    imageData =
+      await getFileBase64(file);
+
+  }
+
+  const data = {
+
+    id: editRowId,
+
+    name:
+      document.getElementById("name").value,
+
+    quantity:
+      document.getElementById("quantity").value,
+
+    price:
+      document.getElementById("price").value,
+
+    image: imageData
+
+  };
+
+  document.getElementById("msg").innerText =
+    "Saving...";
+
+  if (editRowId) {
+
+    google.script.run
+
+      .withSuccessHandler(function(response) {
+
+        document.getElementById("msg").innerText =
+          response;
+
+        document.getElementById("form").reset();
+
+        editRowId = "";
+
+        loadData();
+
+      })
+
+      .updateProduct(data);
+
+  }
+
+  else {
+
+    google.script.run
+
+      .withSuccessHandler(function(response) {
+
+        document.getElementById("msg").innerText =
+          response;
+
+        document.getElementById("form").reset();
+
+        loadData();
+
+      })
+
+      .registerProduct(data);
+
+  }
+
+}
+
+/* =====================================================
+   PAGE LOAD
+===================================================== */
+
+window.onload = function() {
+
+  renderForm();
+
+  loadData();
+
+};
+/* =====================================================
+   CONVERT FILE TO BASE64
+===================================================== */
+
+function getFileBase64(file) {
+
+  return new Promise((resolve, reject) => {
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+      resolve({
+        base64: e.target.result,
+        name: file.name,
+        type: file.type
+      });
+
+    };
+
+    reader.onerror = reject;
+
+    reader.readAsDataURL(file);
+
+  });
+
+}
+</script>
