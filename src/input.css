@@ -1,7 +1,6 @@
 @tailwind components;
 @tailwind utilities;
 @layer components {
-
   /* =========================
      FORM
   ========================= */
@@ -29,7 +28,7 @@
     focus:ring-2
     focus:ring-blue-500
     focus:border-blue-500
-    transition
+    transition;
   }
 
   /* Input states */
@@ -54,7 +53,7 @@
   }
 
   .btn-submit {
-    @apply  w-full
+    @apply w-full
     h-12
     flex
     items-center
@@ -100,7 +99,7 @@
            dark:bg-gray-800 dark:text-white
            cursor-pointer;
   }
-    /* =========================
+  /* =========================
      TABLE SYSTEM (NEW ✨)
   ========================= */
 
@@ -160,7 +159,4 @@
   .table-btn-delete {
     @apply px-3 py-1 text-xs bg-red-500 text-white rounded hover:bg-red-600;
   }
-
 }
-
-

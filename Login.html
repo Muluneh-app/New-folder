@@ -1,13 +1,17 @@
-<div id="loginPage" class="min-h-screen flex items-center justify-center bg-slate-200 p-4">
-
+<div
+  id="loginPage"
+  class="min-h-screen flex items-center justify-center bg-slate-200 p-4"
+>
   <div class="w-full max-w-md">
-
     <!-- CARD -->
-    <div class="bg-white backdrop-blur-2xl border border-white/20 shadow-2xl rounded-3xl p-8">
-
+    <div
+      class="bg-white backdrop-blur-2xl border border-white/20 shadow-2xl rounded-3xl p-8"
+    >
       <!-- HEADER -->
       <div class="text-center mb-8">
-        <div class="mx-auto w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-4">
+        <div
+          class="mx-auto w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-4"
+        >
           <span class="text-2xl">🔐</span>
         </div>
 
@@ -17,7 +21,6 @@
 
       <!-- FORM -->
       <form onsubmit="login(event)" class="space-y-5">
-
         <!-- USERNAME -->
         <div>
           <label class="form-label">Username</label>
@@ -26,7 +29,7 @@
             type="text"
             placeholder="Enter username"
             class="form-input"
-          >
+          />
         </div>
 
         <!-- PASSWORD -->
@@ -37,25 +40,17 @@
             type="password"
             placeholder="Enter password"
             class="form-input"
-          >
+          />
         </div>
-               
-        <!-- LOGIN BUTTON -->
-        <button
-          type="submit"
-          class="btn-submit">
-          Login
-        </button>
 
+        <!-- LOGIN BUTTON -->
+        <button type="submit" class="btn-submit">Login</button>
       </form>
 
       <!-- FOOTER -->
       <p class="text-center text-xs text-slate-400 mt-6">
         Secure Inventory System © 2026
       </p>
-
     </div>
-
   </div>
-
 </div>

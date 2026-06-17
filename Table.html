@@ -1,56 +1,35 @@
 <script>
-
-/* =====================================================
+  /* =====================================================
 
        DISPLAY TABLE
 
     ===================================================== */
 
+  function displayTable() {
+    const start = (currentPage - 1) * rowsPerPage;
 
-function displayTable() {
+    const end = start + rowsPerPage;
 
-  const start =
-    (currentPage - 1) * rowsPerPage;
+    const pageItems = filteredData.slice(start, end);
 
-  const end =
-    start + rowsPerPage;
+    renderRows(pageItems);
 
-  const pageItems =
-    filteredData.slice(start, end);
+    updatePagination();
+  }
 
-  renderRows(pageItems);
-
-  updatePagination();
-
-}
-
-    /* =====================================================
+  /* =====================================================
 
        RENDER ROWS
 
     ===================================================== */
 
+  function renderRows(rows) {
+    const tbody = document.getElementById("tableBody");
 
+    tbody.innerHTML = "";
 
-    function renderRows(rows) {
-
-
-
-      const tbody =
-
-        document.getElementById("tableBody");
-
-
-
-      tbody.innerHTML = "";
-
-
-
-      if (rows.length === 0) {
-
-
-
-        tbody.innerHTML = `
+    if (rows.length === 0) {
+      tbody.innerHTML = `
 
 
 
@@ -78,21 +57,11 @@ function displayTable() {
 
         `;
 
+      return;
+    }
 
-
-        return;
-
-
-
-      }
-
-
-
-      rows.forEach(row => {
-
-
-
-        tbody.innerHTML += `
+    rows.forEach((row) => {
+      tbody.innerHTML += `
 
 
 
@@ -141,17 +110,13 @@ function displayTable() {
      <td class="p-4">
 
   ${
-
     row[5]
-
       ? `<a href="${row[5]}" target="_blank" class="text-sm text-blue-600 hover:underline">
 
           Open Image
 
         </a>`
-
       : `<span class="text-slate-400">No Image</span>`
-
   }
 
 </td>
@@ -255,146 +220,78 @@ ${JSON.stringify(row[4])}
 
 
         `;
+    });
+  }
 
-
-
-      });
-
-
-
-    }
-
-
-
-    /* =====================================================
+  /* =====================================================
 
        EDIT
 
     ===================================================== */
 
+  function editData(
+    id,
 
+    name,
 
-    function editData(
+    category,
 
-  id,
+    quantity,
 
-  name,
+    price,
+  ) {
+    editRowId = id;
 
-  category,
+    document.getElementById("name").value = name;
 
-  quantity,
+    document.getElementById("category").value = category;
 
-  price
+    document.getElementById("quantity").value = quantity;
 
-) {
+    document.getElementById("price").value = price;
 
+    document.getElementById("msg").innerText = "Editing Product: " + id;
+  }
 
-
-      editRowId = id;
-
-
-
-      document.getElementById("name").value =
-
-        name;
-
-        document.getElementById("category").value =
-
-  category;
-
-      document.getElementById("quantity").value =
-
-        quantity;
-
-
-
-      document.getElementById("price").value =
-
-        price;
-
-
-
-      document.getElementById("msg").innerText =
-
-        "Editing Product: " + id;
-
-
-
-    }
-
-
-
-    /* =====================================================
+  /* =====================================================
 
        DELETE
 
     ===================================================== */
 
+  function deleteData(id) {
+    const confirmDelete = confirm("Delete this product?");
 
+    if (!confirmDelete) return;
 
-    function deleteData(id) {
+    google.script.run
 
+      .withSuccessHandler(function (response) {
+        document.getElementById("msg").innerText = response;
 
+        loadData();
+      })
 
-      const confirmDelete =
+      .deleteProduct(id);
+  }
 
-        confirm("Delete this product?");
-
-
-
-      if (!confirmDelete) return;
-
-
-
-      google.script.run
-
-
-
-        .withSuccessHandler(function(response) {
-
-
-
-          document.getElementById("msg").innerText =
-
-            response;
-
-
-
-          loadData();
-
-
-
-        })
-
-
-
-        .deleteProduct(id);
-
-
-
-    }
-
-/* =====================================================
+  /* =====================================================
 
    LOAD DATA
 
 ===================================================== */
 
-function loadData() {
+  function loadData() {
+    google.script.run
+      .withSuccessHandler(function (data) {
+        tableData = data;
+        filteredData = data;
 
-  google.script.run
-    .withSuccessHandler(function(data) {
+        currentPage = 1;
 
-      tableData = data;
-      filteredData = data;
-
-      currentPage = 1;
-
-      displayTable();
-      updateStats();
-
-    })
-    .getData();
-}
-
-    </script> 
+        displayTable();
+        updateStats();
+      })
+      .getData();
+  }
+</script>

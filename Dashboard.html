@@ -14,13 +14,9 @@
 
   <div class="max-w-7xl mx-auto">
 
-
-
     <!-- HEADER -->
 
     <div class="mb-8">
-
-
 
       <h1 class="text-4xl font-bold text-slate-800">
 
@@ -28,27 +24,17 @@
 
       </h1>
 
-
-
     </div>
-
-
 
     <!-- GRID -->
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-
-
       <!-- FORM -->
 
       <div class="bg-white rounded-3xl shadow-xl p-6 h-fit">
 
-
-
         <div class="mb-6">
-
-
 
           <h2 class="text-2xl font-bold text-slate-800">
 
@@ -56,19 +42,13 @@
 
           </h2>
 
-
-
           <p class="text-slate-500 text-sm mt-1">
 
             Add or update products
 
           </p>
 
-
-
         </div>
-
-
 
         <form
 
@@ -80,8 +60,6 @@
 
         ></form>
 
-
-
       </div>
 
       
@@ -89,17 +67,11 @@
 
       <div class="lg:col-span-2 bg-white rounded-3xl shadow-xl p-6 overflow-hidden">
 
-
-
         <!-- TABLE HEADER -->
 
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
 
-
-
           <div>
-
-
 
             <h2 class="text-2xl font-bold text-slate-800">
 
@@ -107,43 +79,29 @@
 
             </h2>
 
-
-
             <p class="text-slate-500 text-sm mt-1">
 
               Manage inventory products
 
             </p>
 
-
-
           </div>
 
-
-
         </div>
-
-
 
         <!-- STATS -->
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
 
-
-
           <!-- TOTAL PRODUCTS -->
 
           <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5">
-
-
 
             <p class="text-sm font-semibold text-blue-600">
 
               Total Products
 
             </p>
-
-
 
             <h2
 
@@ -157,25 +115,17 @@
 
             </h2>
 
-
-
           </div>
-
-
 
           <!-- TOTAL QUANTITY -->
 
           <div class="bg-green-50 border border-green-100 rounded-2xl p-5">
-
-
 
             <p class="text-sm font-semibold text-green-600">
 
               Total Quantity
 
             </p>
-
-
 
             <h2
 
@@ -189,25 +139,17 @@
 
             </h2>
 
-
-
           </div>
-
-
 
           <!-- TOTAL PRICE -->
 
           <div class="bg-orange-50 border border-orange-100 rounded-2xl p-5">
-
-
 
             <p class="text-sm font-semibold text-orange-600">
 
               Total Price
 
             </p>
-
-
 
             <h2
 
@@ -221,11 +163,8 @@
 
             </h2>
 
-
-
           </div>
       
-
 
         </div>
       <select class="mb-6"
@@ -259,20 +198,13 @@
 
 </select>
 
-
         <!-- SEARCH -->
 
         <div class="relative mb-6">
 
-
-
           
 
-
-
           <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-
-
 
             <svg
 
@@ -288,8 +220,6 @@
 
             >
 
-
-
               <path
 
                 stroke-linecap="round"
@@ -302,15 +232,9 @@
 
               />
 
-
-
             </svg>
 
-
-
           </div>
-
-
 
           <input
 
@@ -352,15 +276,11 @@
 
           >
 
-
-
         </div>
 
 <!-- EXPORT BUTTONS -->
 
 <div class="flex flex-wrap gap-3 mb-6">
-
-
 
   <button
 
@@ -394,8 +314,6 @@
 
   </button>
 
-
-
   <button
 
     onclick="exportPDF()"
@@ -428,37 +346,23 @@
 
   </button>
 
-
-
 </div>
-
-
 
 <!-- TABLE -->
 
 <div class="overflow-x-auto rounded-2xl border border-slate-200">
 
-
-
   <table class="w-full text-sm">
-
-
 
     <thead class="bg-slate-800 text-white">
 
-
-
       <tr>
-
-
 
         <th class="p-4 text-left">
 
           ID
 
         </th>
-
-
 
         <th class="p-4 text-left">
 
@@ -472,15 +376,11 @@
 
         </th>
 
-
-
         <th class="p-4 text-left">
 
           Qty
 
         </th>
-
-
 
         <th class="p-4 text-left">
 
@@ -494,23 +394,15 @@
 
         </th>
 
-
-
         <th class="p-4 text-left">
 
           Actions
 
         </th>
 
-
-
       </tr>
 
-
-
     </thead>
-
-
 
     <tbody
 
@@ -520,21 +412,13 @@
 
     ></tbody>
 
-
-
   </table>
 
-
-
 </div>
-
-
 
         <!-- PAGINATION -->
 
         <div class="flex flex-col md:flex-row items-center justify-between gap-4 mt-6">
-
-
 
           <div
 
@@ -564,11 +448,7 @@
 
           </div>
 
-
-
           <div class="flex items-center gap-3">
-
-
 
             <!-- PREV -->
 
@@ -608,8 +488,6 @@
 
             </button>
 
-
-
             <!-- NEXT -->
 
             <button
@@ -648,23 +526,13 @@
 
             </button>
 
-
-
           </div>
-
-
 
         </div>
 
-
-
       </div>
 
-
-
     </div>
-
-
 
   </div>
 
@@ -674,13 +542,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
-
-
 <!-- jsPDF -->
 
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-
-
 
 <!-- AutoTable -->
 
@@ -689,7 +553,5 @@
   </div>
 
 </div>
-
-
 
 </div> 

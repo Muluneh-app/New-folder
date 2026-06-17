@@ -1,68 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 
 <html lang="en">
+  <head>
+    <base target="_top" />
 
+    <meta charset="UTF-8" />
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
+    <title>Inventory CRUD System</title>
 
-  <base target="_top">
+    <?!= include("Styles"); ?>
+  </head>
 
-  <meta charset="UTF-8">
+  <body class="bg-slate-200 min-h-screen p-6">
+    <!-- LOGIN -->
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?!= include("Login"); ?>
 
-  <title>Inventory CRUD System</title>
+    <!-- DASHBOARD -->
 
+    <div id="dashboardPage" style="display: none">
+      <?!= include("Dashboard"); ?>
+    </div>
 
+    <!-- GLOBAL SCRIPTS (ONLY ONE PLACE FOR JS) -->
 
-  <?!= include("Styles"); ?>
-
-</head>
-
-
-
-<body class="bg-slate-200 min-h-screen p-6">
-
-
-
-  <!-- LOGIN -->
-
-  <?!= include("Login"); ?>
-
-
-
-  <!-- DASHBOARD -->
-
-  <div id="dashboardPage" style="display:none;">
-
-    <?!= include("Dashboard"); ?>
-
-  </div>
-
-
-
-  <!-- GLOBAL SCRIPTS (ONLY ONE PLACE FOR JS) -->
-
-  <?!= include("Scripts"); ?>
-
-   <?!= include("Validator"); ?>
-
-  <?!= include("Pagination"); ?>
-
-  <?!= include("Stats"); ?>
-
-  <?!= include("Search"); ?>
-
-  <?!= include("Table"); ?>
-
-  <?!= include("FormConfig"); ?>
-
-  <?!= include("Export"); ?>
-
-
-
-
-</body>
-
+    <?!= include("Scripts"); ?> <?!= include("Validator"); ?> <?!=
+    include("Pagination"); ?> <?!= include("Stats"); ?> <?!= include("Search");
+    ?> <?!= include("Table"); ?> <?!= include("FormConfig"); ?> <?!=
+    include("Export"); ?>
+  </body>
 </html>

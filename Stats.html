@@ -1,60 +1,49 @@
 <script>
+  function updateStats() {
+    const data = filteredData;
 
-function updateStats() {
+    if (!data || data.length === 0) {
+      document.getElementById("totalProducts").innerText = "0";
+      document.getElementById("totalQuantity").innerText = "0";
+      document.getElementById("totalPrice").innerText = "$0.00";
 
-  const data = filteredData;
+      const inventoryValueEl = document.getElementById("inventoryValue");
 
-  if (!data || data.length === 0) {
+      if (inventoryValueEl) {
+        inventoryValueEl.innerText = "$0.00";
+      }
 
-    document.getElementById("totalProducts").innerText = "0";
-    document.getElementById("totalQuantity").innerText = "0";
-    document.getElementById("totalPrice").innerText = "$0.00";
-
-    const inventoryValueEl =
-      document.getElementById("inventoryValue");
-
-    if (inventoryValueEl) {
-      inventoryValueEl.innerText = "$0.00";
+      return;
     }
 
-    return;
+    const totalProducts = data.length;
+
+    let totalQuantity = 0;
+    let totalPrice = 0;
+    let inventoryValue = 0;
+
+    data.forEach((row) => {
+      const quantity = Number(row[3]) || 0;
+      const price = Number(row[4]) || 0;
+
+      totalQuantity += quantity;
+      totalPrice += price;
+      inventoryValue += quantity * price;
+    });
+
+    document.getElementById("totalProducts").innerText =
+      totalProducts.toLocaleString();
+
+    document.getElementById("totalQuantity").innerText =
+      totalQuantity.toLocaleString();
+
+    document.getElementById("totalPrice").innerText =
+      "$" + totalPrice.toFixed(2);
+
+    const inventoryValueEl = document.getElementById("inventoryValue");
+
+    if (inventoryValueEl) {
+      inventoryValueEl.innerText = "$" + inventoryValue.toFixed(2);
+    }
   }
-
-  const totalProducts = data.length;
-
-  let totalQuantity = 0;
-  let totalPrice = 0;
-  let inventoryValue = 0;
-
-  data.forEach(row => {
-
-    const quantity = Number(row[3]) || 0;
-    const price = Number(row[4]) || 0;
-
-    totalQuantity += quantity;
-    totalPrice += price;
-    inventoryValue += quantity * price;
-
-  });
-
-  document.getElementById("totalProducts").innerText =
-    totalProducts.toLocaleString();
-
-  document.getElementById("totalQuantity").innerText =
-    totalQuantity.toLocaleString();
-
-  document.getElementById("totalPrice").innerText =
-    "$" + totalPrice.toFixed(2);
-
-  const inventoryValueEl =
-    document.getElementById("inventoryValue");
-
-  if (inventoryValueEl) {
-
-    inventoryValueEl.innerText =
-      "$" + inventoryValue.toFixed(2);
-
-  }
-
-}
 </script>

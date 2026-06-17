@@ -1,124 +1,92 @@
 <script>
-
-
-
-/* =====================================================
+  /* =====================================================
 
    GLOBAL VARIABLES
 
 ===================================================== */
 
+  let tableData = [];
+  let filteredData = [];
 
-let tableData = [];
-let filteredData = [];
+  let currentPage = 1;
+  let rowsPerPage = 5;
 
-let currentPage = 1;
-let rowsPerPage = 5;
+  let editRowId = "";
 
-let editRowId = "";
-
-
-/* =====================================================
+  /* =====================================================
 
    FORM CONFIG
 
 ===================================================== */
 
+  const formFields = [
+    {
+      label: "Product Name",
 
+      type: "text",
 
-const formFields = [
+      id: "name",
 
+      placeholder: "Enter product name",
+    },
 
+    {
+      label: "Category",
+      type: "select",
+      id: "category",
+      options: [
+        "electronics",
+        "Furniture",
+        "Clothing",
+        "Food",
+        "Books",
+        "Stationery",
+      ],
+    },
 
-  {
+    {
+      label: "Quantity",
 
-    label: "Product Name",
+      type: "number",
 
-    type: "text",
+      id: "quantity",
 
-    id: "name",
+      placeholder: "Enter quantity",
+    },
 
-    placeholder: "Enter product name"
+    {
+      label: "Price",
 
-  },
+      type: "number",
 
+      id: "price",
 
+      placeholder: "Enter price",
+    },
 
-  {
-  label: "Category",
-  type: "select",
-  id: "category",
-  options: [
-    "electronics",
-    "Furniture",
-    "Clothing",
-    "Food",
-    "Books",
-    "Stationery"
-  ]
-},
+    {
+      label: "Product Image",
 
+      type: "file",
 
+      id: "image",
+    },
+  ];
 
-{
-
-  label: "Quantity",
-
-  type: "number",
-
-  id: "quantity",
-
-  placeholder: "Enter quantity"
-
-},
-
-
-
-  {
-
-    label: "Price",
-
-    type: "number",
-
-    id: "price",
-
-    placeholder: "Enter price"
-
-  },
-
-
-
-  {
-
-    label: "Product Image",
-
-    type: "file",
-
-    id: "image"
-
-  }
-
-
-
-];
-
-/* =====================================================
+  /* =====================================================
 
    CREATE FIELD
 
 ===================================================== */
 
-/* =====================================================
+  /* =====================================================
 
    CREATE FIELD
 
 ===================================================== */
 
-
-
-function createField(field) {
-
-  return `
+  function createField(field) {
+    return `
 
     <div>
 
@@ -138,12 +106,8 @@ function createField(field) {
       <!-- INPUT -->
 
       ${
-
         field.type === "file"
-
-        ?
-
-        `
+          ? `
 
         <input
           type="file"
@@ -166,14 +130,8 @@ function createField(field) {
         >
 
         `
-
-        :
-
-        field.type === "select"
-
-        ?
-
-        `
+          : field.type === "select"
+            ? `
 
         <select
           id="${field.id}"
@@ -201,19 +159,20 @@ function createField(field) {
             Select Category
           </option>
 
-          ${field.options.map(option => `
+          ${field.options
+            .map(
+              (option) => `
             <option value="${option}">
               ${option}
             </option>
-          `).join("")}
+          `,
+            )
+            .join("")}
 
         </select>
 
         `
-
-        :
-
-        `
+            : `
 
         <input
           type="${field.type}"
@@ -240,7 +199,6 @@ function createField(field) {
         >
 
         `
-
       }
 
       <!-- ERROR MESSAGE -->
@@ -256,43 +214,20 @@ function createField(field) {
     </div>
 
   `;
-}
+  }
 
-/* =====================================================
+  /* =====================================================
 
    RENDER FORM
 
 ===================================================== */
 
+  function renderForm() {
+    const form = document.getElementById("form");
 
-
-function renderForm() {
-
-
-
-  const form =
-
-    document.getElementById("form");
-
-
-
-  form.innerHTML =
-
-
-
-    formFields.map(field =>
-
-      createField(field)
-
-    ).join("")
-
-
-
-    +
-
-
-
-    `
+    form.innerHTML =
+      formFields.map((field) => createField(field)).join("") +
+      `
 
 
 
@@ -349,236 +284,108 @@ function renderForm() {
 
 
   `;
-
-
-
-}
-
-
-
-async function submitData(event) {
-
-
-
-  event.preventDefault();
-
-
-
-  if (!FormValidator.validateForm()) {
-
-
-
-    document.getElementById("msg").innerText =
-
-      "Please fix validation errors";
-
-
-
-    return;
-
-
-
   }
 
+  async function submitData(event) {
+    event.preventDefault();
 
+    if (!FormValidator.validateForm()) {
+      document.getElementById("msg").innerText = "Please fix validation errors";
 
-  const file =
+      return;
+    }
 
-    document.getElementById("image").files[0];
+    const file = document.getElementById("image").files[0];
 
+    let imageData = null;
 
+    if (file) {
+      imageData = await getFileBase64(file);
+    }
 
-  let imageData = null;
+    const data = {
+      id: editRowId,
 
+      name: document.getElementById("name").value,
 
+      category: document.getElementById("category").value,
 
-  if (file) {
+      quantity: document.getElementById("quantity").value,
 
+      price: document.getElementById("price").value,
 
+      image: imageData,
+    };
 
-    imageData =
+    document.getElementById("msg").innerText = "Saving...";
 
-      await getFileBase64(file);
+    if (editRowId) {
+      google.script.run
 
+        .withSuccessHandler(function (response) {
+          document.getElementById("msg").innerText = response;
 
+          document.getElementById("form").reset();
 
+          editRowId = "";
+
+          loadData();
+        })
+
+        .updateProduct(data);
+    } else {
+      google.script.run
+        .withSuccessHandler(function (response) {
+          document.getElementById("msg").innerText = response;
+
+          document.getElementById("form").reset();
+
+          loadData();
+        })
+        .withFailureHandler(function (error) {
+          console.error(error);
+
+          document.getElementById("msg").innerText = "Error: " + error.message;
+        })
+        .registerProduct(data);
+    }
   }
 
-
-
-  const data = {
-
-  id: editRowId,
-
-  name: document.getElementById("name").value,
-
-  category: document.getElementById("category").value,
-
-  quantity: document.getElementById("quantity").value,
-
-  price: document.getElementById("price").value,
-
-  image: imageData
-
-};
-
-
-
-  document.getElementById("msg").innerText =
-
-    "Saving...";
-
-
-
-  if (editRowId) {
-
-
-
-    google.script.run
-
-
-
-      .withSuccessHandler(function(response) {
-
-
-
-        document.getElementById("msg").innerText =
-
-          response;
-
-
-
-        document.getElementById("form").reset();
-
-
-
-        editRowId = "";
-
-
-
-        loadData();
-
-
-
-      })
-
-
-
-      .updateProduct(data);
-
-
-
-  }
-
-
-
-  else {
-
-
-
-  google.script.run
-.withSuccessHandler(function(response){
-
-    document.getElementById("msg").innerText = response;
-
-    document.getElementById("form").reset();
-
-    loadData();
-
-})
-.withFailureHandler(function(error){
-
-    console.error(error);
-
-    document.getElementById("msg").innerText =
-      "Error: " + error.message;
-
-})
-.registerProduct(data);
-
-
-  }
-
-
-
-}
-
-
-
-/* =====================================================
+  /* =====================================================
 
    PAGE LOAD
 
 ===================================================== */
 
+  window.onload = function () {
+    renderForm();
 
+    loadData();
+  };
 
-window.onload = function() {
-
-
-
-  renderForm();
-
-
-
-  loadData();
-
-
-
-};
-
-/* =====================================================
+  /* =====================================================
 
    CONVERT FILE TO BASE64
 
 ===================================================== */
 
+  function getFileBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
 
+      reader.onload = function (e) {
+        resolve({
+          base64: e.target.result,
 
-function getFileBase64(file) {
+          name: file.name,
 
+          type: file.type,
+        });
+      };
 
+      reader.onerror = reject;
 
-  return new Promise((resolve, reject) => {
-
-
-
-    const reader = new FileReader();
-
-
-
-    reader.onload = function(e) {
-
-
-
-      resolve({
-
-        base64: e.target.result,
-
-        name: file.name,
-
-        type: file.type
-
-      });
-
-
-
-    };
-
-
-
-    reader.onerror = reject;
-
-
-
-    reader.readAsDataURL(file);
-
-
-
-  });
-
-
-
-}
-
+      reader.readAsDataURL(file);
+    });
+  }
 </script>
