@@ -1,0 +1,114 @@
+<script>
+
+const routes = {
+
+  login: {
+    page: "loginPage",
+    title: "Login"
+  },
+
+  dashboard: {
+    page: "dashboardPage",
+    title: "Dashboard"
+  }
+
+};
+
+const Router = {
+
+  navigate(route) {
+
+    if (!routes[route]) return;
+
+    Object.values(routes).forEach(r => {
+
+      const page =
+        document.getElementById(r.page);
+
+      if (page) page.style.display = "none";
+
+    });
+
+    document.getElementById(
+      routes[route].page
+    ).style.display = "block";
+
+  }
+
+};
+
+function login(event) {
+
+  event.preventDefault();
+
+  const username =
+    document.getElementById("username").value;
+
+  const password =
+    document.getElementById("password").value;
+
+  google.script.run
+
+    .withSuccessHandler(res => {
+
+      if (res.success) {
+        document.querySelector("#loginPage form").reset();
+
+        Router.navigate("dashboard");
+
+        loadData();
+
+      } else {
+
+        alert("Invalid Login");
+
+      }
+
+    })
+
+    .checkLogin(
+      username,
+      password
+    );
+
+}
+
+function logout() {
+
+  google.script.run
+
+    .withSuccessHandler(() => {
+
+      Router.navigate("login");
+
+    })
+
+    .logoutUser();
+
+}
+
+window.onload = function() {
+
+  google.script.run
+
+    .withSuccessHandler(user => {
+
+      if (user) {
+
+        Router.navigate("dashboard");
+
+        loadData();
+
+      } else {
+
+        Router.navigate("login");
+
+      }
+
+    })
+
+    .getCurrentUser();
+
+};
+
+</script>

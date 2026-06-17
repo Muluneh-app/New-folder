@@ -1,35 +1,60 @@
 <script>
- /* =====================================================
-       STATS
-    ===================================================== */
 
-    function updateStats() {
+function updateStats() {
 
-      const totalProducts =
-        tableData.length;
+  const data = filteredData;
 
-      let totalQuantity = 0;
+  if (!data || data.length === 0) {
 
-      let totalPrice = 0;
+    document.getElementById("totalProducts").innerText = "0";
+    document.getElementById("totalQuantity").innerText = "0";
+    document.getElementById("totalPrice").innerText = "$0.00";
 
-      tableData.forEach(row => {
+    const inventoryValueEl =
+      document.getElementById("inventoryValue");
 
-        totalQuantity +=
-          Number(row[2]) || 0;
-
-        totalPrice +=
-          Number(row[3]) || 0;
-
-      });
-
-      document.getElementById("totalProducts").innerText =
-        totalProducts;
-
-      document.getElementById("totalQuantity").innerText =
-        totalQuantity;
-
-      document.getElementById("totalPrice").innerText =
-        "$" + totalPrice.toFixed(2);
-
+    if (inventoryValueEl) {
+      inventoryValueEl.innerText = "$0.00";
     }
-    </script>
+
+    return;
+  }
+
+  const totalProducts = data.length;
+
+  let totalQuantity = 0;
+  let totalPrice = 0;
+  let inventoryValue = 0;
+
+  data.forEach(row => {
+
+    const quantity = Number(row[3]) || 0;
+    const price = Number(row[4]) || 0;
+
+    totalQuantity += quantity;
+    totalPrice += price;
+    inventoryValue += quantity * price;
+
+  });
+
+  document.getElementById("totalProducts").innerText =
+    totalProducts.toLocaleString();
+
+  document.getElementById("totalQuantity").innerText =
+    totalQuantity.toLocaleString();
+
+  document.getElementById("totalPrice").innerText =
+    "$" + totalPrice.toFixed(2);
+
+  const inventoryValueEl =
+    document.getElementById("inventoryValue");
+
+  if (inventoryValueEl) {
+
+    inventoryValueEl.innerText =
+      "$" + inventoryValue.toFixed(2);
+
+  }
+
+}
+</script>

@@ -1,52 +1,48 @@
 <script>
-/* =====================================================
-       PAGINATION
-    ===================================================== */
-  
-    function updatePagination() {
+function updatePagination() {
 
-      const totalPages =
-        Math.ceil(
-          tableData.length / rowsPerPage
-        ) || 1;
+  const totalPages =
+    Math.ceil(
+      filteredData.length / rowsPerPage
+    ) || 1;
 
-      document.getElementById("pageInfo").innerText =
-        `Page ${currentPage} of ${totalPages}`;
+  document.getElementById("pageInfo").innerText =
+    `Page ${currentPage} of ${totalPages}`;
 
-      document.getElementById("prevBtn").disabled =
-        currentPage === 1;
+  document.getElementById("prevBtn").disabled =
+    currentPage === 1;
 
-      document.getElementById("nextBtn").disabled =
-        currentPage === totalPages;
+  document.getElementById("nextBtn").disabled =
+    currentPage === totalPages;
 
-    }
+}
 
-    function nextPage() {
+function nextPage() {
 
-      const totalPages =
-        Math.ceil(
-          tableData.length / rowsPerPage
-        );
+  const totalPages =
+    Math.ceil(filteredData.length / rowsPerPage);
 
-      if (currentPage < totalPages) {
+  console.log(currentPage, totalPages);
 
-        currentPage++;
+  if (currentPage < totalPages) {
 
-        displayTable();
+    currentPage++;
 
-      }
+    displayTable();
 
-    }
+  }
 
-    function prevPage() {
+}
 
-      if (currentPage > 1) {
+function prevPage() {
 
-        currentPage--;
+  if (currentPage > 1) {
 
-        displayTable();
+    currentPage--;
 
-      }
+    displayTable();
 
-    }
+  }
+
+}
 </script>

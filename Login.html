@@ -1,98 +1,61 @@
-<div style="max-width:400px;margin:auto;padding:20px;border:1px solid #ccc">
+<div id="loginPage" class="min-h-screen flex items-center justify-center bg-slate-200 p-4">
 
-  <h2>Login</h2>
+  <div class="w-full max-w-md">
 
-  <form onsubmit="login(event)">
+    <!-- CARD -->
+    <div class="bg-white backdrop-blur-2xl border border-white/20 shadow-2xl rounded-3xl p-8">
 
-    <input id="username" placeholder="Username"><br><br>
+      <!-- HEADER -->
+      <div class="text-center mb-8">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-4">
+          <span class="text-2xl">🔐</span>
+        </div>
 
-    <input id="password" type="password" placeholder="Password"><br><br>
+        <h2 class="text-3xl font-bold text-slate-950">Welcome Back</h2>
+        <p class="text-slate-950 text-sm mt-2">Login to your account</p>
+      </div>
 
-    <button type="submit">Login</button>
+      <!-- FORM -->
+      <form onsubmit="login(event)" class="space-y-5">
 
-  </form>
+        <!-- USERNAME -->
+        <div>
+          <label class="form-label">Username</label>
+          <input
+            id="username"
+            type="text"
+            placeholder="Enter username"
+            class="form-input"
+          >
+        </div>
+
+        <!-- PASSWORD -->
+        <div>
+          <label class="form-label">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter password"
+            class="form-input"
+          >
+        </div>
+               
+        <!-- LOGIN BUTTON -->
+        <button
+          type="submit"
+          class="btn-submit">
+          Login
+        </button>
+
+      </form>
+
+      <!-- FOOTER -->
+      <p class="text-center text-xs text-slate-400 mt-6">
+        Secure Inventory System © 2026
+      </p>
+
+    </div>
+
+  </div>
 
 </div>
-<script>
-
-// SHOW DASHBOARD
-function showDashboard() {
-  document.getElementById("loginPage").style.display = "none";
-  document.getElementById("dashboardPage").style.display = "block";
-}
-
-// SHOW LOGIN
-function showLogin() {
-  document.getElementById("dashboardPage").style.display = "none";
-  document.getElementById("loginPage").style.display = "block";
-}
-
-// LOGIN
-function login(event) {
-
-  event.preventDefault();
-
-  const username =
-    document.getElementById("username").value.trim();
-
-  const password =
-    document.getElementById("password").value.trim();
-
-  google.script.run
-    .withSuccessHandler(function(res) {
-
-      if (res.success) {
-
-        showDashboard();
-
-      } else {
-
-        alert("Invalid Username or Password");
-
-      }
-
-    })
-    .withFailureHandler(function(err) {
-
-      console.log(err);
-      alert("Login Error");
-
-    })
-    .checkLogin(username, password);
-}
-
-// LOGOUT
-function logout() {
-
-  google.script.run
-    .withSuccessHandler(function() {
-
-      showLogin();
-
-    })
-    .logoutUser();
-}
-
-// AUTO LOGIN CHECK
-window.onload = function() {
-
-  google.script.run
-    .withSuccessHandler(function(user) {
-
-      if (user) {
-        showDashboard();
-      } else {
-        showLogin();
-      }
-
-    })
-    .withFailureHandler(function(err) {
-
-      console.log(err);
-      showLogin();
-
-    })
-    .getCurrentUser();
-};
-
-</script>

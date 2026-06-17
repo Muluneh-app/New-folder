@@ -1,58 +1,120 @@
 <script>
 
+
+
 /* =====================================================
+
    GLOBAL VARIABLES
+
 ===================================================== */
+
+
+let tableData = [];
+let filteredData = [];
+
+let currentPage = 1;
+let rowsPerPage = 5;
 
 let editRowId = "";
 
-let currentPage = 1;
-
-const rowsPerPage = 5;
-
-let tableData = [];
-let uploadedFile = null;
 
 /* =====================================================
+
    FORM CONFIG
+
 ===================================================== */
+
+
 
 const formFields = [
 
+
+
   {
+
     label: "Product Name",
+
     type: "text",
+
     id: "name",
+
     placeholder: "Enter product name"
+
   },
 
-  {
-    label: "Quantity",
-    type: "number",
-    id: "quantity",
-    placeholder: "Enter quantity"
-  },
+
 
   {
+  label: "Category",
+  type: "select",
+  id: "category",
+  options: [
+    "electronics",
+    "Furniture",
+    "Clothing",
+    "Food",
+    "Books",
+    "Stationery"
+  ]
+},
+
+
+
+{
+
+  label: "Quantity",
+
+  type: "number",
+
+  id: "quantity",
+
+  placeholder: "Enter quantity"
+
+},
+
+
+
+  {
+
     label: "Price",
+
     type: "number",
+
     id: "price",
+
     placeholder: "Enter price"
+
   },
 
+
+
   {
+
     label: "Product Image",
+
     type: "file",
+
     id: "image"
+
   }
 
+
+
 ];
+
 /* =====================================================
+
    CREATE FIELD
+
 ===================================================== */
+
 /* =====================================================
+
    CREATE FIELD
+
 ===================================================== */
+
+
 
 function createField(field) {
 
@@ -107,6 +169,50 @@ function createField(field) {
 
         :
 
+        field.type === "select"
+
+        ?
+
+        `
+
+        <select
+          id="${field.id}"
+
+          onchange="
+            FormValidator.validateField('${field.id}')
+          "
+
+          class="
+            w-full
+            p-3
+            rounded-xl
+            border
+            border-slate-300
+            bg-white
+            outline-none
+            focus:ring-4
+            focus:ring-blue-200
+            focus:border-blue-500
+            transition
+          "
+        >
+
+          <option value="">
+            Select Category
+          </option>
+
+          ${field.options.map(option => `
+            <option value="${option}">
+              ${option}
+            </option>
+          `).join("")}
+
+        </select>
+
+        `
+
+        :
+
         `
 
         <input
@@ -150,180 +256,329 @@ function createField(field) {
     </div>
 
   `;
-
 }
+
 /* =====================================================
+
    RENDER FORM
+
 ===================================================== */
+
+
 
 function renderForm() {
 
+
+
   const form =
+
     document.getElementById("form");
+
+
 
   form.innerHTML =
 
+
+
     formFields.map(field =>
+
       createField(field)
+
     ).join("")
+
+
 
     +
 
+
+
     `
 
+
+
     <button
+
       type="submit"
+
       class="
+
         w-full
+
         bg-blue-600
+
         hover:bg-blue-700
+
         text-white
+
         font-semibold
+
         py-3
+
         rounded-xl
+
         shadow-lg
+
         transition
+
       "
+
     >
+
       Save Product
+
     </button>
 
+
+
     <p
+
       id="msg"
+
       class="
+
         text-center
+
         text-sm
+
         font-medium
+
       "
+
     ></p>
+
+
 
   `;
 
+
+
 }
+
+
 
 async function submitData(event) {
 
+
+
   event.preventDefault();
+
+
 
   if (!FormValidator.validateForm()) {
 
+
+
     document.getElementById("msg").innerText =
+
       "Please fix validation errors";
+
+
 
     return;
 
+
+
   }
 
+
+
   const file =
+
     document.getElementById("image").files[0];
+
+
 
   let imageData = null;
 
+
+
   if (file) {
 
+
+
     imageData =
+
       await getFileBase64(file);
 
+
+
   }
+
+
 
   const data = {
 
-    id: editRowId,
+  id: editRowId,
 
-    name:
-      document.getElementById("name").value,
+  name: document.getElementById("name").value,
 
-    quantity:
-      document.getElementById("quantity").value,
+  category: document.getElementById("category").value,
 
-    price:
-      document.getElementById("price").value,
+  quantity: document.getElementById("quantity").value,
 
-    image: imageData
+  price: document.getElementById("price").value,
 
-  };
+  image: imageData
+
+};
+
+
 
   document.getElementById("msg").innerText =
+
     "Saving...";
+
+
 
   if (editRowId) {
 
+
+
     google.script.run
+
+
 
       .withSuccessHandler(function(response) {
 
+
+
         document.getElementById("msg").innerText =
+
           response;
 
+
+
         document.getElementById("form").reset();
+
+
 
         editRowId = "";
 
+
+
         loadData();
 
+
+
       })
+
+
 
       .updateProduct(data);
 
+
+
   }
+
+
 
   else {
 
-    google.script.run
 
-      .withSuccessHandler(function(response) {
 
-        document.getElementById("msg").innerText =
-          response;
+  google.script.run
+.withSuccessHandler(function(response){
 
-        document.getElementById("form").reset();
+    document.getElementById("msg").innerText = response;
 
-        loadData();
+    document.getElementById("form").reset();
 
-      })
+    loadData();
 
-      .registerProduct(data);
+})
+.withFailureHandler(function(error){
+
+    console.error(error);
+
+    document.getElementById("msg").innerText =
+      "Error: " + error.message;
+
+})
+.registerProduct(data);
+
 
   }
 
+
+
 }
 
+
+
 /* =====================================================
+
    PAGE LOAD
+
 ===================================================== */
+
+
 
 window.onload = function() {
 
+
+
   renderForm();
+
+
 
   loadData();
 
+
+
 };
+
 /* =====================================================
+
    CONVERT FILE TO BASE64
+
 ===================================================== */
+
+
 
 function getFileBase64(file) {
 
+
+
   return new Promise((resolve, reject) => {
+
+
 
     const reader = new FileReader();
 
+
+
     reader.onload = function(e) {
 
+
+
       resolve({
+
         base64: e.target.result,
+
         name: file.name,
+
         type: file.type
+
       });
+
+
 
     };
 
+
+
     reader.onerror = reject;
+
+
 
     reader.readAsDataURL(file);
 
+
+
   });
 
+
+
 }
+
 </script>

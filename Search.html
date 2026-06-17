@@ -1,26 +1,35 @@
 <script>
+function applyFilters() {
 
-/* =====================================================
-       SEARCH
-    ===================================================== */
+  const searchText =
+    document.getElementById("searchInput")
+      .value
+      .toLowerCase();
 
-    function searchTable() {
+  const category =
+    document.getElementById("categoryFilter")
+      .value
+      .toLowerCase();
 
-      const value =
-        document.getElementById("searchInput")
-        .value
-        .toLowerCase();
+  filteredData = tableData.filter(row => {
 
-      const filtered =
-        tableData.filter(row =>
+    const matchesSearch =
+      row.join(" ")
+        .toLowerCase()
+        .includes(searchText);
 
-          row.join(" ")
-          .toLowerCase()
-          .includes(value)
+    const matchesCategory =
+      category === "" ||
+      row[2].toString().trim().toLowerCase() === category;
 
-        );
+    return matchesSearch && matchesCategory;
 
-      renderRows(filtered);
+  });
 
-    }
+  currentPage = 1;
+
+  displayTable();
+
+  updateStats();
+}
 </script>

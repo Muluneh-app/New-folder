@@ -1,220 +1,400 @@
 <script>
+
 /* =====================================================
+
        DISPLAY TABLE
+
     ===================================================== */
 
-    function displayTable() {
 
-      const start =
-        (currentPage - 1) * rowsPerPage;
+function displayTable() {
 
-      const end =
-        start + rowsPerPage;
+  const start =
+    (currentPage - 1) * rowsPerPage;
 
-      const pageItems =
-        tableData.slice(start, end);
+  const end =
+    start + rowsPerPage;
 
-      renderRows(pageItems);
+  const pageItems =
+    filteredData.slice(start, end);
 
-      updatePagination();
+  renderRows(pageItems);
 
-    }
+  updatePagination();
+
+}
 
     /* =====================================================
+
        RENDER ROWS
+
     ===================================================== */
+
+
 
     function renderRows(rows) {
 
+
+
       const tbody =
+
         document.getElementById("tableBody");
+
+
 
       tbody.innerHTML = "";
 
+
+
       if (rows.length === 0) {
+
+
 
         tbody.innerHTML = `
 
+
+
           <tr>
 
+
+
             <td
+
               colspan="6"
+
               class="text-center p-6 text-slate-500"
+
             >
+
               No Products Found
+
             </td>
+
+
 
           </tr>
 
+
+
         `;
+
+
 
         return;
 
+
+
       }
+
+
 
       rows.forEach(row => {
 
+
+
         tbody.innerHTML += `
+
+
 
           <tr class="hover:bg-slate-50 transition">
 
+
+
             <td class="p-4 font-medium">
+
               ${row[0]}
+
             </td>
 
+
+
             <td class="p-4">
+
               ${row[1]}
+
             </td>
+
+
 
             <td class="p-4">
-              ${row[2]}
-            </td>
 
-            <td class="p-4 font-semibold text-green-600">
-              $${row[3]}
-            </td>
-     <td class="p-4">
-  ${
-    row[4]
-      ? `<a href="${row[4]}" target="_blank" class="text-sm text-blue-600 hover:underline">
-          Open Image
-        </a>`
-      : `<span class="text-slate-400">No Image</span>`
-  }
+  ${row[2]}
+
 </td>
 
+
+
+<td class="p-4">
+
+  ${row[3]}
+
+</td>
+
+
+
+<td class="p-4 font-semibold text-green-600">
+
+  $${row[4]}
+
+</td>
+
+     <td class="p-4">
+
+  ${
+
+    row[5]
+
+      ? `<a href="${row[5]}" target="_blank" class="text-sm text-blue-600 hover:underline">
+
+          Open Image
+
+        </a>`
+
+      : `<span class="text-slate-400">No Image</span>`
+
+  }
+
+</td>
+
+
+
             <td class="p-4">
+
+
 
               <div class="flex gap-2">
 
+
+
                 <button
+
   type="button"
 
-  onclick='editData(
-    ${JSON.stringify(row[0])},
-    ${JSON.stringify(row[1])},
-    ${JSON.stringify(row[2])},
-    ${JSON.stringify(row[3])}
-  )'
+
+onclick='editData(
+${JSON.stringify(row[0])},
+${JSON.stringify(row[1])},
+${JSON.stringify(row[2])},
+${JSON.stringify(row[3])},
+${JSON.stringify(row[4])}
+)'
+
 
   class="
+
     bg-blue-500
+
     hover:bg-blue-600
+
     text-white
+
     px-4
+
     py-2
+
     rounded-lg
+
     transition
+
   "
+
 >
+
   Edit
+
 </button>
 
+
+
                 <button
+
                   type="button"
+
+
 
                   onclick="deleteData('${row[0]}')"
 
+
+
                   class="
+
                     bg-red-500
+
                     hover:bg-red-600
+
                     text-white
+
                     px-4
+
                     py-2
+
                     rounded-lg
+
                     transition
+
                   "
+
                 >
+
                   Delete
+
                 </button>
+
+
 
               </div>
 
+
+
             </td>
+
+
 
           </tr>
 
+
+
         `;
+
+
 
       });
 
+
+
     }
 
+
+
     /* =====================================================
+
        EDIT
+
     ===================================================== */
 
+
+
     function editData(
-      id,
-      name,
-      quantity,
-      price
-    ) {
+
+  id,
+
+  name,
+
+  category,
+
+  quantity,
+
+  price
+
+) {
+
+
 
       editRowId = id;
 
+
+
       document.getElementById("name").value =
+
         name;
 
+        document.getElementById("category").value =
+
+  category;
+
       document.getElementById("quantity").value =
+
         quantity;
 
+
+
       document.getElementById("price").value =
+
         price;
 
+
+
       document.getElementById("msg").innerText =
+
         "Editing Product: " + id;
+
+
 
     }
 
+
+
     /* =====================================================
+
        DELETE
+
     ===================================================== */
+
+
 
     function deleteData(id) {
 
+
+
       const confirmDelete =
+
         confirm("Delete this product?");
+
+
 
       if (!confirmDelete) return;
 
+
+
       google.script.run
+
+
 
         .withSuccessHandler(function(response) {
 
+
+
           document.getElementById("msg").innerText =
+
             response;
+
+
 
           loadData();
 
+
+
         })
+
+
 
         .deleteProduct(id);
 
+
+
     }
+
 /* =====================================================
+
    LOAD DATA
+
 ===================================================== */
 
 function loadData() {
 
   google.script.run
-
     .withSuccessHandler(function(data) {
 
-      // REMOVE HEADER ROW
-      tableData = data.slice(1);
+      tableData = data;
+      filteredData = data;
 
-      // DISPLAY TABLE
+      currentPage = 1;
+
       displayTable();
-
-      // UPDATE STATS
       updateStats();
 
     })
-
     .getData();
-
 }
 
-    </script>
+    </script> 

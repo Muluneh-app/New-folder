@@ -1,7 +1,8 @@
-
-
 <!DOCTYPE html>
+
 <html lang="en">
+
+
 
 <head>
 
@@ -9,346 +10,57 @@
 
   <meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>
-    Inventory CRUD System
-  </title>
+  <title>Inventory CRUD System</title>
 
-   <?!= include("Styles"); ?> 
-   <!-- <link rel="stylesheet" href="Styles.css"> -->
+
+
+  <?!= include("Styles"); ?>
 
 </head>
 
+
+
 <body class="bg-slate-200 min-h-screen p-6">
 
-  <!-- MAIN -->
-  <div class="max-w-7xl mx-auto">
 
-    <!-- HEADER -->
-    <div class="mb-8">
 
-      <h1 class="text-4xl font-bold text-slate-800">
-        Inventory Management System
-      </h1>
+  <!-- LOGIN -->
 
-    </div>
+  <?!= include("Login"); ?>
 
-    <!-- GRID -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-      <!-- FORM -->
-      <div class="bg-white rounded-3xl shadow-xl p-6 h-fit">
 
-        <div class="mb-6">
+  <!-- DASHBOARD -->
 
-          <h2 class="text-2xl font-bold text-slate-800">
-            Product Form
-          </h2>
+  <div id="dashboardPage" style="display:none;">
 
-          <p class="text-slate-500 text-sm mt-1">
-            Add or update products
-          </p>
-
-        </div>
-
-        <form
-          id="form"
-          class="space-y-5"
-          onsubmit="submitData(event)"
-        ></form>
-
-      </div>
-
-      <!-- TABLE -->
-      <div class="lg:col-span-2 bg-white rounded-3xl shadow-xl p-6 overflow-hidden">
-
-        <!-- TABLE HEADER -->
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-
-          <div>
-
-            <h2 class="text-2xl font-bold text-slate-800">
-              Product List
-            </h2>
-
-            <p class="text-slate-500 text-sm mt-1">
-              Manage inventory products
-            </p>
-
-          </div>
-
-        </div>
-
-        <!-- STATS -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-
-          <!-- TOTAL PRODUCTS -->
-          <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5">
-
-            <p class="text-sm font-semibold text-blue-600">
-              Total Products
-            </p>
-
-            <h2
-              id="totalProducts"
-              class="text-3xl font-bold text-blue-800 mt-2"
-            >
-              0
-            </h2>
-
-          </div>
-
-          <!-- TOTAL QUANTITY -->
-          <div class="bg-green-50 border border-green-100 rounded-2xl p-5">
-
-            <p class="text-sm font-semibold text-green-600">
-              Total Quantity
-            </p>
-
-            <h2
-              id="totalQuantity"
-              class="text-3xl font-bold text-green-800 mt-2"
-            >
-              0
-            </h2>
-
-          </div>
-
-          <!-- TOTAL PRICE -->
-          <div class="bg-orange-50 border border-orange-100 rounded-2xl p-5">
-
-            <p class="text-sm font-semibold text-orange-600">
-              Total Price
-            </p>
-
-            <h2
-              id="totalPrice"
-              class="text-3xl font-bold text-orange-800 mt-2"
-            >
-              $0
-            </h2>
-
-          </div>
-
-        </div>
-
-        <!-- SEARCH -->
-        <div class="relative mb-6">
-
-          
-
-          <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="w-5 h-5 text-slate-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-
-            </svg>
-
-          </div>
-
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="Search products..."
-            onkeyup="searchTable()"
-            class="
-              w-full
-              pl-12
-              pr-4
-              py-3
-              rounded-2xl
-              border
-              border-slate-300
-              bg-slate-50
-              outline-none
-              focus:ring-4
-              focus:ring-blue-200
-              focus:border-blue-500
-            "
-          >
-
-        </div>
-<!-- EXPORT BUTTONS -->
-<div class="flex flex-wrap gap-3 mb-6">
-
-  <button
-    onclick="exportExcel()"
-    class="
-      bg-green-600
-      hover:bg-green-700
-      text-white
-      px-5
-      py-3
-      rounded-2xl
-      font-semibold
-      shadow
-      transition
-    "
-  >
-    Export Excel
-  </button>
-
-  <button
-    onclick="exportPDF()"
-    class="
-      bg-red-600
-      hover:bg-red-700
-      text-white
-      px-5
-      py-3
-      rounded-2xl
-      font-semibold
-      shadow
-      transition
-    "
-  >
-    Export PDF
-  </button>
-
-</div>
-
-<!-- TABLE -->
-<div class="overflow-x-auto rounded-2xl border border-slate-200">
-
-  <table class="w-full text-sm">
-
-    <thead class="bg-slate-800 text-white">
-
-      <tr>
-
-        <th class="p-4 text-left">
-          ID
-        </th>
-
-        <th class="p-4 text-left">
-          Name
-        </th>
-
-        <th class="p-4 text-left">
-          Qty
-        </th>
-
-        <th class="p-4 text-left">
-          Price
-        </th>
-
-        <th class="p-4 text-left">
-          Actions
-        </th>
-
-      </tr>
-
-    </thead>
-
-    <tbody
-      id="tableBody"
-      class="divide-y divide-slate-200 bg-white"
-    ></tbody>
-
-  </table>
-
-</div>
-
-        <!-- PAGINATION -->
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mt-6">
-
-          <div
-            id="pageInfo"
-            class="
-              text-sm
-              font-semibold
-              text-slate-700
-              bg-slate-100
-              px-4
-              py-2
-              rounded-xl
-            "
-          >
-            Page 1 of 1
-          </div>
-
-          <div class="flex items-center gap-3">
-
-            <!-- PREV -->
-            <button
-              type="button"
-              id="prevBtn"
-              onclick="prevPage()"
-              class="
-                bg-slate-700
-                hover:bg-slate-800
-                text-white
-                px-5
-                py-2
-                rounded-xl
-                transition
-                disabled:opacity-50
-                disabled:cursor-not-allowed
-              "
-            >
-              ← Previous
-            </button>
-
-            <!-- NEXT -->
-            <button
-              type="button"
-              id="nextBtn"
-              onclick="nextPage()"
-              class="
-                bg-slate-700
-                hover:bg-slate-800
-                text-white
-                px-5
-                py-2
-                rounded-xl
-                transition
-                disabled:opacity-50
-                disabled:cursor-not-allowed
-              "
-            >
-              Next →
-            </button>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
+    <?!= include("Dashboard"); ?>
 
   </div>
-  <?!= include("Validator"); ?>
+
+
+
+  <!-- GLOBAL SCRIPTS (ONLY ONE PLACE FOR JS) -->
+
+  <?!= include("Scripts"); ?>
+
+   <?!= include("Validator"); ?>
+
   <?!= include("Pagination"); ?>
+
   <?!= include("Stats"); ?>
+
   <?!= include("Search"); ?>
+
   <?!= include("Table"); ?>
+
   <?!= include("FormConfig"); ?>
+
   <?!= include("Export"); ?>
- <!-- XLSX -->
-<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 
-<!-- jsPDF -->
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
-<!-- AutoTable -->
-<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable"></script>
 
 
 </body>
